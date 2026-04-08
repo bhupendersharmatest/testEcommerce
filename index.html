@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShopVibe — Next-Gen Shopping</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<!-- ───────────────────────── TOP BAR ───────────────────────── -->
+<div class="topbar">
+  <span>Free shipping on orders over ₹999 🎁</span>
+  <div class="topbar-links">
+    <a href="#">Sell on ShopVibe</a>
+    <a href="#">Download App</a>
+    <a href="#">Help</a>
+  </div>
+</div>
+
+<!-- ───────────────────────── HEADER ───────────────────────── -->
+<header class="header" id="header">
+  <div class="header-inner">
+    <!-- Logo -->
+    <a href="#" class="logo">
+      <span class="logo-icon">🛍</span>
+      Shop<span>Vibe</span>
+    </a>
+
+    <!-- Search -->
+    <div class="search-bar">
+      <select class="search-cat">
+        <option>All</option>
+        <option>Electronics</option>
+        <option>Fashion</option>
+        <option>Home</option>
+        <option>Beauty</option>
+        <option>Sports</option>
+        <option>Books</option>
+      </select>
+      <input type="text" placeholder="Search products, brands and more..." id="searchInput" />
+      <button class="search-btn" onclick="handleSearch()">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      </button>
+    </div>
+
+    <!-- Actions -->
+    <nav class="header-actions">
+      <a href="#" class="action-btn" id="loginBtn">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span>Login</span>
+      </a>
+      <a href="#" class="action-btn" id="wishlistBtn">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        <span>Wishlist</span>
+        <span class="badge" id="wishBadge">0</span>
+      </a>
+      <a href="#" class="action-btn cart-btn" id="cartBtn">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span>Cart</span>
+        <span class="badge" id="cartBadge">0</span>
+      </a>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Mobile Nav -->
+  <nav class="mobile-nav" id="mobileNav">
+    <a href="#categories">Categories</a>
+    <a href="#deals">Deals</a>
+    <a href="#trending">Trending</a>
+    <a href="#new-arrivals">New Arrivals</a>
+    <a href="#">Login / Register</a>
+  </nav>
+
+  <!-- Desktop Nav -->
+  <nav class="main-nav">
+    <a href="#categories">Categories</a>
+    <a href="#deals">Today's Deals</a>
+    <a href="#trending">Trending</a>
+    <a href="#new-arrivals">New Arrivals</a>
+    <a href="#">Electronics</a>
+    <a href="#">Fashion</a>
+    <a href="#">Home & Living</a>
+    <a href="#">Beauty</a>
+    <a href="#">Sports</a>
+  </nav>
+</header>
+
+<!-- ───────────────────────── HERO BANNER ───────────────────────── -->
+<section class="hero" id="home">
+  <div class="hero-slider" id="heroSlider">
+
+    <div class="slide slide-1 active">
+      <div class="slide-content">
+        <p class="slide-tag">Summer Sale 2026</p>
+        <h1>Redefine Your <br/><span>Style Game</span></h1>
+        <p class="slide-desc">Up to 70% off on top fashion brands.<br/>Free delivery on orders above ₹999.</p>
+        <div class="slide-btns">
+          <a href="#trending" class="btn btn-primary">Shop Now</a>
+          <a href="#deals" class="btn btn-outline">View Deals</a>
+        </div>
+      </div>
+      <div class="slide-visual">
+        <div class="hero-card floating">
+          <div class="hero-img-placeholder fashion"></div>
+        </div>
+        <div class="hero-badge">-70%<br/><small>OFF</small></div>
+      </div>
+    </div>
+
+    <div class="slide slide-2">
+      <div class="slide-content">
+        <p class="slide-tag">New Launch</p>
+        <h1>Tech That <br/><span>Moves You</span></h1>
+        <p class="slide-desc">Latest gadgets, best prices.<br/>EMI available on all products.</p>
+        <div class="slide-btns">
+          <a href="#trending" class="btn btn-primary">Explore Now</a>
+          <a href="#deals" class="btn btn-outline">Offers</a>
+        </div>
+      </div>
+      <div class="slide-visual">
+        <div class="hero-card floating">
+          <div class="hero-img-placeholder tech"></div>
+        </div>
+        <div class="hero-badge">EMI<br/><small>₹0</small></div>
+      </div>
+    </div>
+
+    <div class="slide slide-3">
+      <div class="slide-content">
+        <p class="slide-tag">Home Refresh</p>
+        <h1>Transform Your <br/><span>Living Space</span></h1>
+        <p class="slide-desc">Curated home decor & furniture.<br/>Up to 50% off this weekend.</p>
+        <div class="slide-btns">
+          <a href="#trending" class="btn btn-primary">Shop Home</a>
+          <a href="#deals" class="btn btn-outline">More Offers</a>
+        </div>
+      </div>
+      <div class="slide-visual">
+        <div class="hero-card floating">
+          <div class="hero-img-placeholder home"></div>
+        </div>
+        <div class="hero-badge">-50%<br/><small>OFF</small></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="slider-controls">
+    <button class="slider-prev" onclick="changeSlide(-1)">&#8249;</button>
+    <div class="slider-dots" id="sliderDots">
+      <span class="dot active" onclick="goToSlide(0)"></span>
+      <span class="dot" onclick="goToSlide(1)"></span>
+      <span class="dot" onclick="goToSlide(2)"></span>
+    </div>
+    <button class="slider-next" onclick="changeSlide(1)">&#8250;</button>
+  </div>
+</section>
+
+<!-- ───────────────────────── STATS ───────────────────────── -->
+<section class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat-item">
+      <span class="stat-icon">🏪</span>
+      <div><strong>2M+</strong><small>Products</small></div>
+    </div>
+    <div class="stat-item">
+      <span class="stat-icon">🚚</span>
+      <div><strong>Fast</strong><small>Free Delivery</small></div>
+    </div>
+    <div class="stat-item">
+      <span class="stat-icon">🔒</span>
+      <div><strong>100%</strong><small>Secure Payments</small></div>
+    </div>
+    <div class="stat-item">
+      <span class="stat-icon">↩️</span>
+      <div><strong>30-Day</strong><small>Easy Returns</small></div>
+    </div>
+    <div class="stat-item">
+      <span class="stat-icon">⭐</span>
+      <div><strong>4.8★</strong><small>Customer Rating</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────────────────── CATEGORIES ───────────────────────── -->
+<section class="section" id="categories">
+  <div class="container">
+    <div class="section-header">
+      <h2>Shop by <span>Category</span></h2>
+      <a href="#" class="see-all">See All →</a>
+    </div>
+    <div class="categories-grid">
+      <a href="#" class="cat-card" style="--cat-color:#7C3AED">
+        <div class="cat-icon">📱</div>
+        <h3>Electronics</h3>
+        <p>500+ Brands</p>
+      </a>
+      <a href="#" class="cat-card" style="--cat-color:#EC4899">
+        <div class="cat-icon">👗</div>
+        <h3>Fashion</h3>
+        <p>Latest Trends</p>
+      </a>
+      <a href="#" class="cat-card" style="--cat-color:#F59E0B">
+        <div class="cat-icon">🏠</div>
+        <h3>Home & Living</h3>
+        <p>Interior Picks</p>
+      </a>
+      <a href="#" class="cat-card" style="--cat-color:#10B981">
+        <div class="cat-icon">💄</div>
+        <h3>Beauty</h3>
+        <p>Skincare & More</p>
+      </a>
+      <a href="#" class="cat-card" style="--cat-color:#EF4444">
+        <div class="cat-icon">⚽</div>
+        <h3>Sports</h3>
+        <p>Fitness Gear</p>
+      </a>
+      <a href="#" class="cat-card" style="--cat-color:#3B82F6">
+        <div class="cat-icon">📚</div>
+        <h3>Books</h3>
+        <p>Knowledge Hub</p>
+      </a>
+      <a href="#" class="cat-card" style="--cat-color:#8B5CF6">
+        <div class="cat-icon">🍔</div>
+        <h3>Grocery</h3>
+        <p>Daily Essentials</p>
+      </a>
+      <a href="#" class="cat-card" style="--cat-color:#06B6D4">
+        <div class="cat-icon">🎮</div>
+        <h3>Gaming</h3>
+        <p>Play & Win</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────────────────── FLASH DEALS ───────────────────────── -->
+<section class="section deals-section" id="deals">
+  <div class="container">
+    <div class="section-header">
+      <div class="deals-title">
+        <h2>⚡ Flash <span>Deals</span></h2>
+        <div class="countdown" id="countdown">
+          <div class="time-block"><span id="hours">05</span><small>Hrs</small></div>
+          <span class="sep">:</span>
+          <div class="time-block"><span id="mins">30</span><small>Min</small></div>
+          <span class="sep">:</span>
+          <div class="time-block"><span id="secs">00</span><small>Sec</small></div>
+        </div>
+      </div>
+      <a href="#" class="see-all">All Deals →</a>
+    </div>
+
+    <div class="products-grid" id="dealsGrid">
+      <!-- populated by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ───────────────────────── TRENDING ───────────────────────── -->
+<section class="section" id="trending">
+  <div class="container">
+    <div class="section-header">
+      <h2>🔥 Trending <span>Now</span></h2>
+      <a href="#" class="see-all">See All →</a>
+    </div>
+    <div class="products-grid" id="trendingGrid">
+      <!-- populated by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ───────────────────────── PROMO BANNER ───────────────────────── -->
+<section class="promo-section">
+  <div class="container">
+    <div class="promo-grid">
+      <div class="promo-card promo-big">
+        <div class="promo-content">
+          <p class="promo-tag">Exclusive</p>
+          <h3>Fashion Week<br/>Collection 2026</h3>
+          <p>New arrivals every day from top designers</p>
+          <a href="#" class="btn btn-primary">Shop Fashion</a>
+        </div>
+        <div class="promo-bg-art art-fashion"></div>
+      </div>
+      <div class="promo-right">
+        <div class="promo-card promo-small">
+          <div class="promo-content">
+            <p class="promo-tag">Up to 60% off</p>
+            <h3>Premium Electronics</h3>
+            <a href="#" class="btn btn-sm">Shop Now</a>
+          </div>
+          <div class="promo-bg-art art-tech"></div>
+        </div>
+        <div class="promo-card promo-small promo-green">
+          <div class="promo-content">
+            <p class="promo-tag">Best Sellers</p>
+            <h3>Home Essentials</h3>
+            <a href="#" class="btn btn-sm">Explore</a>
+          </div>
+          <div class="promo-bg-art art-home"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────────────────── NEW ARRIVALS ───────────────────────── -->
+<section class="section" id="new-arrivals">
+  <div class="container">
+    <div class="section-header">
+      <h2>✨ New <span>Arrivals</span></h2>
+      <a href="#" class="see-all">View All →</a>
+    </div>
+    <div class="tabs">
+      <button class="tab active" onclick="filterProducts('all', this)">All</button>
+      <button class="tab" onclick="filterProducts('electronics', this)">Electronics</button>
+      <button class="tab" onclick="filterProducts('fashion', this)">Fashion</button>
+      <button class="tab" onclick="filterProducts('home', this)">Home</button>
+      <button class="tab" onclick="filterProducts('beauty', this)">Beauty</button>
+    </div>
+    <div class="products-grid" id="newArrivalsGrid">
+      <!-- populated by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ───────────────────────── BRANDS ───────────────────────── -->
+<section class="brands-section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Top <span>Brands</span></h2>
+    </div>
+    <div class="brands-track">
+      <div class="brands-inner" id="brandsInner">
+        <div class="brand-logo">Apple</div>
+        <div class="brand-logo">Samsung</div>
+        <div class="brand-logo">Nike</div>
+        <div class="brand-logo">Adidas</div>
+        <div class="brand-logo">Zara</div>
+        <div class="brand-logo">H&M</div>
+        <div class="brand-logo">Sony</div>
+        <div class="brand-logo">OnePlus</div>
+        <div class="brand-logo">Puma</div>
+        <div class="brand-logo">Levi's</div>
+        <div class="brand-logo">Boat</div>
+        <div class="brand-logo">Dell</div>
+        <!-- Duplicated for infinite scroll -->
+        <div class="brand-logo">Apple</div>
+        <div class="brand-logo">Samsung</div>
+        <div class="brand-logo">Nike</div>
+        <div class="brand-logo">Adidas</div>
+        <div class="brand-logo">Zara</div>
+        <div class="brand-logo">H&M</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────────────────── NEWSLETTER ───────────────────────── -->
+<section class="newsletter-section">
+  <div class="container">
+    <div class="newsletter-card">
+      <div class="newsletter-text">
+        <h2>Get <span>Exclusive Deals</span> in Your Inbox</h2>
+        <p>Subscribe and be the first to know about flash sales, new arrivals, and special offers.</p>
+      </div>
+      <div class="newsletter-form">
+        <input type="email" placeholder="Enter your email address" id="newsletterEmail" />
+        <button class="btn btn-primary" onclick="subscribeNewsletter()">Subscribe</button>
+      </div>
+      <p class="newsletter-note" id="newsletterMsg"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────────────────── FOOTER ───────────────────────── -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="logo logo-footer">
+          <span class="logo-icon">🛍</span>
+          Shop<span>Vibe</span>
+        </a>
+        <p>Your one-stop destination for fashion, electronics, home essentials, and more.</p>
+        <div class="social-links">
+          <a href="#" class="social-btn" title="Facebook">f</a>
+          <a href="#" class="social-btn" title="Instagram">in</a>
+          <a href="#" class="social-btn" title="Twitter">𝕏</a>
+          <a href="#" class="social-btn" title="YouTube">▶</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Press</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Affiliate Program</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Help</h4>
+        <ul>
+          <li><a href="#">Track Order</a></li>
+          <li><a href="#">Returns & Refunds</a></li>
+          <li><a href="#">Shipping Info</a></li>
+          <li><a href="#">FAQs</a></li>
+          <li><a href="#">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Categories</h4>
+        <ul>
+          <li><a href="#">Electronics</a></li>
+          <li><a href="#">Fashion</a></li>
+          <li><a href="#">Home & Living</a></li>
+          <li><a href="#">Beauty & Health</a></li>
+          <li><a href="#">Sports</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Download App</h4>
+        <div class="app-btns">
+          <a href="#" class="app-btn">
+            <span>🍎</span>
+            <div><small>Download on</small><strong>App Store</strong></div>
+          </a>
+          <a href="#" class="app-btn">
+            <span>▶</span>
+            <div><small>Get it on</small><strong>Google Play</strong></div>
+          </a>
+        </div>
+        <div class="payment-icons">
+          <h4 style="margin-bottom:0.75rem">We Accept</h4>
+          <div class="payments">
+            <span class="pay-icon">💳</span>
+            <span class="pay-icon">UPI</span>
+            <span class="pay-icon">EMI</span>
+            <span class="pay-icon">COD</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2026 ShopVibe. All rights reserved.</p>
+      <div class="footer-legal">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Cookie Policy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ───────────────────────── CART SIDEBAR ───────────────────────── -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<aside class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <h3>Your Cart <span id="cartCount">(0)</span></h3>
+    <button onclick="toggleCart()" class="close-btn">&times;</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty">
+      <div class="empty-icon">🛒</div>
+      <p>Your cart is empty</p>
+      <a href="#trending" class="btn btn-primary" onclick="toggleCart()">Start Shopping</a>
+    </div>
+  </div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="cart-total">
+      <span>Total:</span>
+      <strong id="cartTotal">₹0</strong>
+    </div>
+    <button class="btn btn-primary btn-full">Proceed to Checkout</button>
+    <button class="btn btn-outline btn-full" onclick="clearCart()">Clear Cart</button>
+  </div>
+</aside>
+
+<!-- ───────────────────────── TOAST ───────────────────────── -->
+<div class="toast" id="toast"></div>
+
+<!-- ───────────────────────── BACK TO TOP ───────────────────────── -->
+<button class="back-to-top" id="backToTop" onclick="scrollToTop()" title="Back to top">↑</button>
+
+<script src="script.js"></script>
+</body>
+</html>
